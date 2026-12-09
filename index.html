@@ -1,75 +1,281 @@
 
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inicio - Sistema de Rescate Animal</title>
+    <title>UI Kit - Sistema de Rescate Animal</title>
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-    <header>
+    <!-- Encabezado principal -->
+
+    <header class="encabezado">
         <h1>Sistema de Control de Rescate y Adopción Animal</h1>
-        <p>Gestión de casos para un refugio animal</p>
+        <p>Biblioteca de componentes visuales - UI Kit</p>
+        <p>Design System | Versión 1.0</p>
     </header>
 
-    <nav aria-label="Menú principal">
-        <ul>
-            <li><a href="index.html">Inicio</a></li>
-            <li><a href="reportar.html">Registrar rescate</a></li>
-            <li><a href="rescates.html">Consultar rescates</a></li>
-        </ul>
+    <!-- Menú de navegación -->
+
+    <nav class="navegacion" aria-label="Menú principal">
+        <a href="index.html" aria-current="page">Inicio</a>
+        <a href="reportar.html">Registrar rescate</a>
+        <a href="rescates.html">Consultar rescates</a>
     </nav>
 
-    <main>
-        <section>
-            <h2>Bienvenido al sistema</h2>
+    <main class="contenedor">
+
+        <!-- Presentación -->
+
+        <section class="seccion">
+            <h2>Presentación del UI Kit</h2>
             <p>
-                Esta plataforma permite organizar los casos de
-                animales rescatados, registrar su información
-                y consultar el seguimiento de cada caso.
+                Esta biblioteca reúne los componentes visuales
+                reutilizables del Sistema de Control de Rescate
+                y Adopción Animal, desarrollados mediante CSS3 puro.
+                Su finalidad es mantener una interfaz coherente,
+                accesible y adaptable a diferentes dispositivos.
             </p>
         </section>
 
-        <section>
-            <h2>Resumen del refugio</h2>
+        <!-- Demostración de botones -->
 
-            <article>
-                <h3>Registro de rescates</h3>
-                <p>
-                    Permite registrar animales rescatados,
-                    como perros, gatos y fauna silvestre.
-                </p>
-            </article>
+        <section class="seccion">
+            <h2>1. Botones</h2>
 
-            <article>
-                <h3>Seguimiento de casos</h3>
-                <p>
-                    Los casos pueden encontrarse en estado
-                    Rescatado, En tratamiento, En adopción
-                    o Cerrado.
-                </p>
-            </article>
+            <p>Componentes para las acciones del sistema.</p>
 
-            <article>
-                <h3>Responsables del sistema</h3>
-                <p>
-                    El administrador, los voluntarios y los
-                    veterinarios participan en la gestión
-                    y atención de los animales.
-                </p>
-            </article>
+            <div class="contenedor-botones">
+
+                <a href="reportar.html" class="btn btn-primario">
+                    Registrar rescate
+                </a>
+
+                <a href="rescates.html" class="btn btn-secundario">
+                    Consultar casos
+                </a>
+
+                <button type="button" class="btn btn-peligro">
+                    Eliminar caso
+                </button>
+
+            </div>
+
+            <p>El botón de eliminación es únicamente demostrativo.</p>
         </section>
+
+        <!-- Demostración de formularios -->
+
+        <section class="seccion">
+            <h2>2. Campos de formulario</h2>
+
+            <form>
+
+                <div class="grupo-formulario">
+                    <label for="nombre">
+                        Nombre provisional del animal
+                    </label>
+
+                    <input type="text"
+                           id="nombre"
+                           name="nombre"
+                           class="campo-formulario"
+                           placeholder="Ejemplo: Max"
+                           required>
+                </div>
+
+                <div class="grupo-formulario">
+                    <label for="categoria">
+                        Categoría del animal
+                    </label>
+
+                    <select id="categoria"
+                            name="categoria"
+                            class="campo-formulario"
+                            required>
+
+                        <option value="">Seleccione una categoría</option>
+                        <option value="perro">Perro</option>
+                        <option value="gato">Gato</option>
+                        <option value="fauna">Fauna silvestre</option>
+
+                    </select>
+                </div>
+
+                <div class="grupo-formulario">
+                    <label for="urgencia">
+                        Nivel de urgencia médica
+                    </label>
+
+                    <select id="urgencia"
+                            name="urgencia"
+                            class="campo-formulario"
+                            required>
+
+                        <option value="">Seleccione la urgencia</option>
+                        <option value="alta">Alta</option>
+                        <option value="media">Media</option>
+                        <option value="baja">Baja</option>
+
+                    </select>
+                </div>
+
+                <div class="grupo-formulario">
+                    <label for="descripcion">
+                        Descripción del estado del animal
+                    </label>
+
+                    <textarea id="descripcion"
+                              name="descripcion"
+                              class="campo-formulario"
+                              placeholder="Describa cómo se encontró al animal"
+                              required></textarea>
+                </div>
+
+                <button type="reset" class="btn btn-secundario">
+                    Limpiar formulario
+                </button>
+
+            </form>
+
+            <p>Formulario de demostración visual, sin almacenamiento de datos.</p>
+        </section>
+
+        <!-- Demostración de tarjetas -->
+
+        <section class="seccion">
+            <h2>3. Tarjetas de animales rescatados</h2>
+
+            <div class="contenedor-tarjetas">
+
+                <!-- Tarjeta 1 -->
+
+                <article class="card">
+
+                    <div class="card-encabezado">
+                        <h3>Max</h3>
+                        <span class="card-codigo">R001</span>
+                    </div>
+
+                    <div class="card-contenido">
+                        <p><strong>Categoría:</strong> Perro</p>
+                        <p><strong>Responsable:</strong> Veterinario</p>
+                        <p><strong>Urgencia:</strong>
+                            <span class="badge badge-alta">Alta</span>
+                        </p>
+                    </div>
+
+                    <div class="card-pie">
+                        <span class="badge badge-tratamiento">
+                            En tratamiento
+                        </span>
+                    </div>
+
+                </article>
+
+                <!-- Tarjeta 2 -->
+
+                <article class="card">
+
+                    <div class="card-encabezado">
+                        <h3>Luna</h3>
+                        <span class="card-codigo">R002</span>
+                    </div>
+
+                    <div class="card-contenido">
+                        <p><strong>Categoría:</strong> Gato</p>
+                        <p><strong>Responsable:</strong> Voluntario</p>
+                        <p><strong>Urgencia:</strong>
+                            <span class="badge badge-media">Media</span>
+                        </p>
+                    </div>
+
+                    <div class="card-pie">
+                        <span class="badge badge-rescatado">
+                            Rescatado
+                        </span>
+                    </div>
+
+                </article>
+
+                <!-- Tarjeta 3 -->
+
+                <article class="card">
+
+                    <div class="card-encabezado">
+                        <h3>Toby</h3>
+                        <span class="card-codigo">R004</span>
+                    </div>
+
+                    <div class="card-contenido">
+                        <p><strong>Categoría:</strong> Perro</p>
+                        <p><strong>Responsable:</strong> Administrador</p>
+                        <p><strong>Urgencia:</strong>
+                            <span class="badge badge-baja">Baja</span>
+                        </p>
+                    </div>
+
+                    <div class="card-pie">
+                        <span class="badge badge-adopcion">
+                            En adopción
+                        </span>
+                    </div>
+
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Demostración de etiquetas -->
+
+        <section class="seccion">
+            <h2>4. Etiquetas de urgencia y estados</h2>
+
+            <h3>Niveles de urgencia médica</h3>
+
+            <div class="contenedor-badges">
+                <span class="badge badge-alta">Alta</span>
+                <span class="badge badge-media">Media</span>
+                <span class="badge badge-baja">Baja</span>
+            </div>
+
+            <h3>Estados de atención</h3>
+
+            <div class="contenedor-badges">
+
+                <span class="badge badge-rescatado">
+                    Rescatado
+                </span>
+
+                <span class="badge badge-tratamiento">
+                    En tratamiento
+                </span>
+
+                <span class="badge badge-adopcion">
+                    En adopción
+                </span>
+
+                <span class="badge badge-cerrado">
+                    Cerrado
+                </span>
+
+            </div>
+        </section>
+
     </main>
 
-    <footer>
-        <p>
-            Sistema de Control de Rescate y Adopción Animal
-            - Proyecto académico UTM 2026
-        </p>
+    <!-- Pie de página -->
+
+    <footer class="pie-pagina">
+        <p>Sistema de Control de Rescate y Adopción Animal</p>
+        <p>Universidad Técnica de Manabí</p>
+        <p>Desarrollado por Evelyn Yadira Yanez Pineida</p>
+        <p>Proyecto académico - 2026</p>
     </footer>
 
 </body>
 </html>
-
-
