@@ -1,0 +1,407 @@
+:root {
+    --color-primario: #166534;
+    --color-secundario: #475569;
+    --color-exito: #15803d;
+    --color-error: #b91c1c;
+    --color-advertencia: #a16207;
+    --color-fondo: #f0fdf4;
+    --color-blanco: #ffffff;
+    --color-texto: #1f2937;
+    --color-borde: #94a3b8;
+
+    --fuente-base: Arial, sans-serif;
+    --radio-borde: 8px;
+    --espaciado: 16px;
+    --sombra: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* 2. Configuración del modelo de cajas */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* 3. Tipografía y estilos generales */
+
+body {
+    margin: 0;
+    font-family: var(--fuente-base);
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    line-height: 1.6;
+}
+
+
+/* 4. Componentes: Botones */
+
+.btn {
+    display: inline-block;
+    padding: 12px 20px;
+    border: 2px solid transparent;
+    border-radius: var(--radio-borde);
+    font-family: var(--fuente-base);
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+/* Botón primario */
+
+.btn-primario {
+    background-color: var(--color-primario);
+    color: var(--color-blanco);
+}
+
+.btn-primario:hover {
+    background-color: #14532d;
+}
+
+/* Botón secundario */
+
+.btn-secundario {
+    background-color: var(--color-secundario);
+    color: var(--color-blanco);
+}
+
+.btn-secundario:hover {
+    background-color: #334155;
+}
+
+
+
+
+/* Botón de peligro */
+
+.btn-peligro {
+    background-color: var(--color-error);
+    color: var(--color-blanco);
+}
+
+.btn-peligro:hover {
+    background-color: #991b1b;
+}
+
+/* Estado de enfoque y accesibilidad */
+
+.btn:focus {
+    outline: 3px solid var(--color-primario);
+    outline-offset: 3px;
+}
+
+
+
+
+/* 5. Componentes: Formularios */
+.grupo-formulario {
+    margin-bottom: var(--espaciado);
+}
+
+.grupo-formulario label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+/* Estilos comunes de los campos */
+.campo-formulario {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-borde);
+    background-color: var(--color-blanco);
+    color: var(--color-texto);
+    font-family: var(--fuente-base);
+    font-size: 16px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+/* Estado al pasar el cursor */
+.campo-formulario:hover {
+    border-color: var(--color-secundario);
+}
+
+/* Estado al seleccionar un campo */
+
+.campo-formulario:focus {
+    border-color: var(--color-primario);
+    outline: 2px solid var(--color-primario);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px rgba(22, 101, 52, 0.15);
+}
+
+/* Selector de atributo */
+
+input[type="text"]::placeholder {
+    color: #64748b;
+}
+
+/* Lista desplegable */
+
+select.campo-formulario {
+    cursor: pointer;
+}
+
+/* Campo de descripción */
+
+textarea.campo-formulario {
+    min-height: 100px;
+    resize: vertical;
+}
+
+
+
+
+/* 6. Componentes: Tarjetas (Cards) */
+.contenedor-tarjetas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+    gap: var(--espaciado);
+}
+
+/* Estilo general de la tarjeta */
+.card {
+    background-color: var(--color-blanco);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-borde);
+    padding: 20px;
+    box-shadow: var(--sombra);
+    transition: box-shadow 0.3s ease;
+}
+
+/* Efecto al pasar el cursor */
+.card:hover {
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+}
+
+/* Encabezado de la tarjeta */
+.card-encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-bottom: 1px solid var(--color-borde);
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+}
+
+/* Título de la tarjeta */
+
+.card-encabezado h3 {
+    color: var(--color-primario);
+    margin: 0;
+}
+
+/* Código del caso */
+
+.card-codigo {
+    font-size: 14px;
+    color: var(--color-secundario);
+    font-weight: bold;
+}
+
+/* Contenido de la tarjeta */
+
+.card-contenido p {
+    margin: 8px 0;
+}
+
+/* Pie de la tarjeta */
+
+.card-pie {
+    margin-top: var(--espaciado);
+    padding-top: 12px;
+    border-top: 1px solid var(--color-borde);
+}
+
+
+
+
+
+
+/* 7. Componentes: Etiquetas (Badges) */
+/* Clase base reutilizable */
+.badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* Niveles de urgencia */
+.badge-alta {
+    background-color: #fee2e2;
+    color: var(--color-error);
+}
+
+.badge-media {
+    background-color: #fef3c7;
+    color: #854d0e;
+}
+
+.badge-baja {
+    background-color: #dcfce7;
+    color: var(--color-primario);
+}
+
+/* Estados de los casos de rescate */
+.badge-rescatado {
+    background-color: #dbeafe;
+    color: #1e40af;
+}
+
+.badge-tratamiento {
+    background-color: #fef3c7;
+    color: #854d0e;
+}
+
+.badge-adopcion {
+    background-color: #dcfce7;
+    color: var(--color-primario);
+}
+
+.badge-cerrado {
+    background-color: #e2e8f0;
+    color: var(--color-secundario);
+}
+
+/* Contenedor de etiquetas */
+.contenedor-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+
+
+
+
+/* 8. Distribución general del UI Kit */
+
+.encabezado {
+    background-color: var(--color-primario);
+    color: var(--color-blanco);
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.encabezado h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+.encabezado p {
+    margin: 8px 0;
+}
+
+/* Menú de navegación */
+
+.navegacion {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 16px;
+    background-color: #14532d;
+}
+
+.navegacion a {
+    color: var(--color-blanco);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.navegacion a:hover {
+    text-decoration: underline;
+}
+
+.navegacion a:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 4px;
+}
+
+/* Contenedor principal */
+
+.contenedor {
+    width: 92%;
+    max-width: 1100px;
+    margin: 30px auto;
+}
+
+/* Secciones de demostración */
+
+.seccion {
+    background-color: var(--color-blanco);
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: var(--radio-borde);
+    box-shadow: var(--sombra);
+}
+
+.seccion h2 {
+    color: var(--color-primario);
+    border-bottom: 2px solid var(--color-primario);
+    padding-bottom: 10px;
+    margin-top: 0;
+}
+
+.contenedor-botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* Pie de página */
+
+.pie-pagina {
+    background-color: var(--color-primario);
+    color: var(--color-blanco);
+    text-align: center;
+    padding: 20px;
+}
+
+/* 9. Diseño responsive */
+@media screen and (max-width: 600px) {
+    .encabezado h1 {
+        font-size: 22px;
+    }
+    .contenedor {
+        width: 94%;
+        margin: 15px auto;
+    }
+    .seccion {
+        padding: 15px;
+    }
+    .contenedor-botones {
+        flex-direction: column;
+    }
+    .btn {
+        width: 100%;
+    }
+    .contenedor-tarjetas {
+        grid-template-columns: 1fr;
+    }
+    .navegacion {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+/* 10. Accesibilidad: reducción de movimiento */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .btn,
+    .card,
+    .campo-formulario {
+        transition: none;
+    }
+}
