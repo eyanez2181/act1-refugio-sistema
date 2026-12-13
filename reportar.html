@@ -1,28 +1,50 @@
 
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Registrar Rescate - Refugio Animal</title>
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-    <header>
+    <!-- Encabezado principal -->
+
+    <header class="encabezado">
         <h1>Sistema de Control de Rescate y Adopción Animal</h1>
         <p>Registro de animales rescatados</p>
     </header>
 
-    <nav aria-label="Menú principal">
+    <!-- Menú de navegación adaptable -->
+
+    <nav class="navegacion" aria-label="Menú principal">
         <ul>
-            <li><a href="index.html">Inicio</a></li>
-            <li><a href="reportar.html">Registrar rescate</a></li>
-            <li><a href="rescates.html">Consultar rescates</a></li>
+            <li>
+                <a href="index.html">Inicio</a>
+            </li>
+            <li>
+                <a href="reportar.html" aria-current="page">
+                    Registrar rescate
+                </a>
+            </li>
+            <li>
+                <a href="rescates.html">Consultar rescates</a>
+            </li>
+            <li>
+                <a href="ui-kit.html">UI Kit</a>
+            </li>
         </ul>
     </nav>
 
-    <main>
-        <section>
+    <main class="contenedor">
+
+        <!-- Formulario de registro -->
+
+        <section class="seccion">
+
             <h2>Formulario de registro de rescate</h2>
 
             <p>
@@ -32,82 +54,160 @@
 
             <form action="reportar.html" method="get">
 
-                <p>
+                <div class="grupo-formulario">
+
                     <label for="nombre">
                         Nombre provisional o título del caso:
                     </label>
-                    <input type="text" id="nombre"
-                           name="nombre" required maxlength="100">
-                </p>
 
-                <p>
+                    <input type="text"
+                           id="nombre"
+                           name="nombre"
+                           class="campo-formulario"
+                           placeholder="Ejemplo: Max"
+                           required
+                           maxlength="100">
+
+                </div>
+
+                <div class="grupo-formulario">
+
                     <label for="categoria">
                         Categoría del animal:
                     </label>
-                    <select id="categoria" name="categoria" required>
+
+                    <select id="categoria"
+                            name="categoria"
+                            class="campo-formulario"
+                            required>
+
                         <option value="">Seleccione una categoría</option>
                         <option value="perro">Perro</option>
                         <option value="gato">Gato</option>
                         <option value="fauna">Fauna silvestre</option>
+
                     </select>
-                </p>
+
+                </div>
+
+                <!-- Nivel de urgencia médica -->
 
                 <fieldset>
+
                     <legend>Nivel de urgencia médica:</legend>
 
-                    <input type="radio" id="alta"
-                           name="urgencia" value="alta" required>
-                    <label for="alta">Alta</label>
+                    <div>
+                        <input type="radio"
+                               id="alta"
+                               name="urgencia"
+                               value="alta"
+                               required>
 
-                    <input type="radio" id="media"
-                           name="urgencia" value="media">
-                    <label for="media">Media</label>
+                        <label for="alta" class="badge badge-alta">
+                            Alta
+                        </label>
+                    </div>
 
-                    <input type="radio" id="baja"
-                           name="urgencia" value="baja">
-                    <label for="baja">Baja</label>
+                    <div>
+                        <input type="radio"
+                               id="media"
+                               name="urgencia"
+                               value="media">
+
+                        <label for="media" class="badge badge-media">
+                            Media
+                        </label>
+                    </div>
+
+                    <div>
+                        <input type="radio"
+                               id="baja"
+                               name="urgencia"
+                               value="baja">
+
+                        <label for="baja" class="badge badge-baja">
+                            Baja
+                        </label>
+                    </div>
+
                 </fieldset>
 
-                <p>
+                <div class="grupo-formulario">
+
                     <label for="descripcion">
                         Descripción del estado del animal:
                     </label>
-                </p>
 
-                <p>
-                    <textarea id="descripcion" name="descripcion"
-                              rows="6" cols="45"
-                              required maxlength="1000"
+                    <textarea id="descripcion"
+                              name="descripcion"
+                              class="campo-formulario"
+                              rows="6"
+                              required
+                              maxlength="1000"
                               placeholder="Describa cómo se encontró al animal"></textarea>
-                </p>
 
-                <p>
-                    <button type="submit">Enviar reporte</button>
-                    <button type="reset">Limpiar formulario</button>
-                </p>
+                </div>
+
+                <!-- Botones reutilizados del UI Kit -->
+
+                <div class="contenedor-botones">
+
+                    <button type="submit" class="btn btn-primario">
+                        Enviar reporte
+                    </button>
+
+                    <button type="reset" class="btn btn-secundario">
+                        Limpiar formulario
+                    </button>
+
+                </div>
 
             </form>
+
+            <p>
+                Formulario demostrativo sin almacenamiento de datos.
+            </p>
+
         </section>
 
-        <section>
+        <!-- Información adicional -->
+
+        <section class="seccion">
+
             <h2>Información importante</h2>
 
-            <article>
-                <h3>Seguimiento del rescate</h3>
-                <p>
-                    Los reportes serán gestionados por el administrador
-                    del refugio, quien podrá asignar responsables
-                    para la atención del animal.
-                </p>
+            <article class="card">
+
+                <div class="card-encabezado">
+                    <h3>Seguimiento del rescate</h3>
+                </div>
+
+                <div class="card-contenido">
+
+                    <p>
+                        Los reportes serán gestionados por el
+                        administrador del refugio, quien podrá
+                        asignar responsables para la atención
+                        del animal.
+                    </p>
+
+                </div>
+
             </article>
+
         </section>
+
     </main>
 
-    <footer>
-        <p>
-            Sistema de Control de Rescate y Adopción Animal
-            - Proyecto académico UTM 2026
-        </p>
+    <!-- Pie de página -->
+
+    <footer class="pie-pagina">
+
+        <p>Sistema de Control de Rescate y Adopción Animal</p>
+        <p>Universidad Técnica de Manabí</p>
+        <p>Desarrollado por Evelyn Yadira Yanez Pineida</p>
+        <p>Proyecto académico - 2026</p>
+
     </footer>
 
 </body>

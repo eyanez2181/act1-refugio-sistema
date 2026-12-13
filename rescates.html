@@ -1,28 +1,50 @@
 
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Consultar Rescates - Refugio Animal</title>
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-    <header>
+    <!-- Encabezado principal -->
+
+    <header class="encabezado">
         <h1>Sistema de Control de Rescate y Adopción Animal</h1>
         <p>Consulta y seguimiento de casos de rescate</p>
     </header>
 
-    <nav aria-label="Menú principal">
+    <!-- Menú de navegación adaptable -->
+
+    <nav class="navegacion" aria-label="Menú principal">
         <ul>
-            <li><a href="index.html">Inicio</a></li>
-            <li><a href="reportar.html">Registrar rescate</a></li>
-            <li><a href="rescates.html">Consultar rescates</a></li>
+            <li>
+                <a href="index.html">Inicio</a>
+            </li>
+            <li>
+                <a href="reportar.html">Registrar rescate</a>
+            </li>
+            <li>
+                <a href="rescates.html" aria-current="page">
+                    Consultar rescates
+                </a>
+            </li>
+            <li>
+                <a href="ui-kit.html">UI Kit</a>
+            </li>
         </ul>
     </nav>
 
-    <main>
-        <section>
+    <main class="contenedor">
+
+        <!-- Listado de rescates -->
+
+        <section class="seccion">
+
             <h2>Listado de animales rescatados</h2>
 
             <p>
@@ -30,104 +52,175 @@
                 para demostrar la estructura del sistema.
             </p>
 
-            <table>
-                <caption>Registro de casos de rescate animal</caption>
+            <div class="contenedor-botones">
+                <a href="reportar.html" class="btn btn-primario">
+                    Registrar nuevo rescate
+                </a>
+            </div>
 
-                <thead>
-                    <tr>
-                        <th scope="col">Código</th>
-                        <th scope="col">Nombre</th>
-                        <th scope="col">Categoría</th>
-                        <th scope="col">Urgencia</th>
-                        <th scope="col">Estado</th>
-                        <th scope="col">Responsable</th>
-                    </tr>
-                </thead>
+            <!-- Tabla adaptable -->
 
-                <tbody>
-                    <tr>
-                        <td>R001</td>
-                        <td>Max</td>
-                        <td>Perro</td>
-                        <td>Alta</td>
-                        <td>En tratamiento</td>
-                        <td>Veterinario</td>
-                    </tr>
+<!-- Tabla adaptable -->
 
-                    <tr>
-                        <td>R002</td>
-                        <td>Luna</td>
-                        <td>Gato</td>
-                        <td>Media</td>
-                        <td>Rescatado</td>
-                        <td>Voluntario</td>
-                    </tr>
+<div class="tabla-responsive">
 
-                    <tr>
-                        <td>R003</td>
-                        <td>Ave rescatada</td>
-                        <td>Fauna silvestre</td>
-                        <td>Alta</td>
-                        <td>En tratamiento</td>
-                        <td>Veterinario</td>
-                    </tr>
+    <table>
+        <caption>Registro de casos de rescate animal</caption>
 
-                    <tr>
-                        <td>R004</td>
-                        <td>Toby</td>
-                        <td>Perro</td>
-                        <td>Baja</td>
-                        <td>En adopción</td>
-                        <td>Administrador</td>
-                    </tr>
+        <thead>
+            <tr>
+                <th scope="col">Código</th>
+                <th scope="col">Nombre</th>
+                <th scope="col">Categoría</th>
+                <th scope="col">Urgencia</th>
+                <th scope="col">Estado</th>
+                <th scope="col">Responsable</th>
+            </tr>
+        </thead>
 
-                    <tr>
-                        <td>R005</td>
-                        <td>Michi</td>
-                        <td>Gato</td>
-                        <td>Baja</td>
-                        <td>Cerrado</td>
-                        <td>Administrador</td>
-                    </tr>
-                </tbody>
-            </table>
+        <tbody>
+
+            <tr>
+                <td data-label="Código">R001</td>
+                <td data-label="Nombre">Max</td>
+                <td data-label="Categoría">Perro</td>
+                <td data-label="Urgencia">
+                    <span class="badge badge-alta">Alta</span>
+                </td>
+                <td data-label="Estado">
+                    <span class="badge badge-tratamiento">En tratamiento</span>
+                </td>
+                <td data-label="Responsable">Veterinario</td>
+            </tr>
+
+            <tr>
+                <td data-label="Código">R002</td>
+                <td data-label="Nombre">Luna</td>
+                <td data-label="Categoría">Gato</td>
+                <td data-label="Urgencia">
+                    <span class="badge badge-media">Media</span>
+                </td>
+                <td data-label="Estado">
+                    <span class="badge badge-rescatado">Rescatado</span>
+                </td>
+                <td data-label="Responsable">Voluntario</td>
+            </tr>
+
+            <tr>
+                <td data-label="Código">R003</td>
+                <td data-label="Nombre">Ave rescatada</td>
+                <td data-label="Categoría">Fauna silvestre</td>
+                <td data-label="Urgencia">
+                    <span class="badge badge-alta">Alta</span>
+                </td>
+                <td data-label="Estado">
+                    <span class="badge badge-tratamiento">En tratamiento</span>
+                </td>
+                <td data-label="Responsable">Veterinario</td>
+            </tr>
+
+            <tr>
+                <td data-label="Código">R004</td>
+                <td data-label="Nombre">Toby</td>
+                <td data-label="Categoría">Perro</td>
+                <td data-label="Urgencia">
+                    <span class="badge badge-baja">Baja</span>
+                </td>
+                <td data-label="Estado">
+                    <span class="badge badge-adopcion">En adopción</span>
+                </td>
+                <td data-label="Responsable">Administrador</td>
+            </tr>
+
+            <tr>
+                <td data-label="Código">R005</td>
+                <td data-label="Nombre">Michi</td>
+                <td data-label="Categoría">Gato</td>
+                <td data-label="Urgencia">
+                    <span class="badge badge-baja">Baja</span>
+                </td>
+                <td data-label="Estado">
+                    <span class="badge badge-cerrado">Cerrado</span>
+                </td>
+                <td data-label="Responsable">Administrador</td>
+            </tr>
+
+        </tbody>
+    </table>
+
+</div>
+
+
         </section>
 
-        <section>
+        <!-- Información sobre el seguimiento -->
+
+        <section class="seccion">
+
             <h2>Información sobre el seguimiento</h2>
 
-            <article>
-                <h3>Estados de los casos</h3>
-                <p>
-                    Cada rescate puede encontrarse en uno
-                    de los siguientes estados:
-                </p>
+            <div class="dashboard-grid">
 
-                <ul>
-                    <li>Rescatado</li>
-                    <li>En tratamiento</li>
-                    <li>En adopción</li>
-                    <li>Cerrado</li>
-                </ul>
-            </article>
+                <article class="card">
 
-            <article>
-                <h3>Responsables del seguimiento</h3>
-                <p>
-                    El administrador supervisa los casos,
-                    los voluntarios colaboran con el rescate
-                    y los veterinarios registran la atención
-                    médica de los animales.
-                </p>
-            </article>
+                    <div class="card-encabezado">
+                        <h3>Estados de los casos</h3>
+                    </div>
+
+                    <div class="card-contenido">
+
+                        <div class="contenedor-badges">
+                            <span class="badge badge-rescatado">
+                                Rescatado
+                            </span>
+
+                            <span class="badge badge-tratamiento">
+                                En tratamiento
+                            </span>
+
+                            <span class="badge badge-adopcion">
+                                En adopción
+                            </span>
+
+                            <span class="badge badge-cerrado">
+                                Cerrado
+                            </span>
+                        </div>
+
+                    </div>
+
+                </article>
+
+                <article class="card">
+
+                    <div class="card-encabezado">
+                        <h3>Responsables del seguimiento</h3>
+                    </div>
+
+                    <div class="card-contenido">
+                        <p>
+                            El administrador supervisa los casos,
+                            los voluntarios colaboran con el rescate
+                            y los veterinarios registran la atención
+                            médica de los animales.
+                        </p>
+                    </div>
+
+                </article>
+
+            </div>
+
         </section>
+
     </main>
 
-    <footer>
-        <p>
-            Sistema de Control de Rescate y Adopción Animal
-            - Proyecto académico UTM 2026
-        </p>
+    <!-- Pie de página -->
+
+    <footer class="pie-pagina">
+        <p>Sistema de Control de Rescate y Adopción Animal</p>
+        <p>Universidad Técnica de Manabí</p>
+        <p>Desarrollado por Evelyn Yadira Yanez Pineida</p>
+        <p>Proyecto académico - 2026</p>
     </footer>
 
 </body>
